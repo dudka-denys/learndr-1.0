@@ -4,4 +4,4 @@ decisions/*
 AGENTS.md
 .env
 .idea/
-target/
+target
