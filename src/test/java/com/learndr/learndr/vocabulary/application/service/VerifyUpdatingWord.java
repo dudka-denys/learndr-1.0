@@ -49,7 +49,7 @@ public class VerifyUpdatingWord {
 
     WordOutput res = updateWordService.execute(notLearendWord);
 
-    
+
   }
 
 }
