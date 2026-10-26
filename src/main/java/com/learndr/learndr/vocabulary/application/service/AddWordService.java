@@ -22,7 +22,7 @@ public class AddWordService implements AddWordUseCase {
         cmd.word(),
         cmd.meaning(),
         cmd.context());
-
+    System.out.println(word.getContext());
     Word saved = wordRepository.save(word);
 
     return new WordOutput(

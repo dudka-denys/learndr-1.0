@@ -2,8 +2,6 @@ package com.learndr.learndr.vocabulary.domain;
 
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-public class WordTest {
-  void shouldCreate
-
-}
+import com.learndr.learndr.vocabulary.application.dto.command.UpdateWordCommand;
+import com.learndr.learndr.vocabulary.domain.entity.Word;
+import com.learndr.learndr.vocabulary.domain.entity.WordId;

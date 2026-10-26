@@ -2,6 +2,7 @@ package com.learndr.learndr.vocabulary.infrastructure.persistence.mapper;
 
 import java.util.List;
 
+import org.mockito.internal.matchers.Null;
 import org.springframework.data.domain.Page;
 
 import com.learndr.learndr.vocabulary.application.dto.result.WordOutput;
