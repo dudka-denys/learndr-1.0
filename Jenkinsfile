@@ -2,9 +2,15 @@ pipeline {
     agent any
 
     stages {
-        stage('Build and test') {
+        stage('Build and SonarQube analysis') {
             steps {
-                sh './mvnw -B clean verify'
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                mvn clean verify \
+                  org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                  -Dsonar.projectKey=learndr
+            '''
+                }
             }
         }
     }
