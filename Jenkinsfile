@@ -40,7 +40,7 @@ pipeline {
                         --username "$DOCKERHUB_USER" \
                         --password-stdin
 
-                docker push "dendrr/learndr-backend:$BUILD_NUMBER"
+                docker push "dendrr/learnya:$BUILD_NUMBER"
             '''
         }
             }
