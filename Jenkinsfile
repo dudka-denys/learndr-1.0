@@ -19,8 +19,30 @@ pipeline {
 
         stage('Build Docker image') {
             steps {
-                sh 'docker build -t dendrr/learndr:latest .'
-                sh 'docker push dendrr/learndr:latest'
+                sh 'docker build -t dendrr/learnya:latest .'
+            }
+        }
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+            credentialsId: 'dockerhub-dendrr',
+            usernameVariable: 'DOCKERHUB_USER',
+            passwordVariable: 'DOCKERHUB_TOKEN'
+        )]) {
+                    sh '''
+                set +x
+
+                export DOCKER_CONFIG="$(mktemp -d)"
+                trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+
+                printf '%s' "$DOCKERHUB_TOKEN" |
+                    docker login \
+                        --username "$DOCKERHUB_USER" \
+                        --password-stdin
+
+                docker push "dendrr/learndr-backend:$BUILD_NUMBER"
+            '''
+        }
             }
         }
     }
