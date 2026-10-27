@@ -19,7 +19,7 @@ pipeline {
 
         stage('Build Docker image') {
             steps {
-                sh 'docker build -t dendrr/learnya:latest .'
+                sh 'docker build -t dendrr/learnya:$BUILD_NUMBER .'
             }
         }
         stage('Push to Docker Hub') {
