@@ -16,6 +16,7 @@ pipeline {
                 }
             }
         }
+
         stage('Build Docker image') {
             steps {
                 sh 'docker build -t dendrr/learndr:latest .'
