@@ -13,6 +13,12 @@ pipeline {
                 }
             }
         }
+        stage('Build Docker image') {
+            steps {
+                sh 'docker build -t dendrr/learndr:latest .'
+                sh 'docker push dendrr/learndr:latest'
+            }
+        }
     }
 
     post {

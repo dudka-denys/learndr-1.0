@@ -1,7 +1,7 @@
 docker-compose/override.yml
 .history/
-decisions/*
+decisions/
 AGENTS.md
 .env
 .idea/
-target
+target/
