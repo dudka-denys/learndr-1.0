@@ -19,7 +19,8 @@ pipeline {
 
         stage('Build Docker image') {
             steps {
-                sh 'docker build -t dendrr/learnya:$BUILD_NUMBER .'
+                sh '''docker build -t dendrr/learnya:$BUILD_NUMBER . \
+                docker run --name learnya-backend -d dendrr/learnya:$BUILD_NUMBER'''
             }
         }
         stage('Push to Docker Hub') {
@@ -28,7 +29,7 @@ pipeline {
             credentialsId: 'dockerhub-dendrr',
             usernameVariable: 'DOCKERHUB_USER',
             passwordVariable: 'DOCKERHUB_TOKEN'
-        )]) {
+                            )]) {
                     sh '''
                 set +x
 
@@ -42,10 +43,17 @@ pipeline {
 
                 docker push "dendrr/learnya:$BUILD_NUMBER"
             '''
-        }
+                            }
             }
         }
-    }
+        stage('Pull from Docker hub and run') {
+            steps {
+                sh '''
+                docker pull dendrr/learnya:$BUILD_NUMBER
+                docker run --name learnya-backend -d
+                '''
+            }
+        }
 
     post {
         always {
@@ -53,4 +61,4 @@ pipeline {
                   testResults: '**/target/surefire-reports/*.xml'
         }
     }
-}
+    }
