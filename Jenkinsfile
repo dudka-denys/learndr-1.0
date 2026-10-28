@@ -70,6 +70,8 @@ pipeline {
                     docker rm -f learnya-backend
                 fi
                 docker run --name learnya-backend -d dendrr/learnya:$BUILD_NUMBER
+                docker ps -a --filter "name=learnya-backend"
+docker logs --tail 100 learnya-backend
                 '''
                 }
             }
