@@ -50,8 +50,8 @@ pipeline {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-dendrr',
-            usernameVariable: 'DOCKERHUB_USER',
-            passwordVariable: 'DOCKERHUB_TOKEN'
+                    usernameVariable: 'DOCKERHUB_USER',
+                    passwordVariable: 'DOCKERHUB_TOKEN'
                 )])
                 {
                     sh '''
@@ -66,6 +66,9 @@ pipeline {
                         --password-stdin
 
                 docker pull dendrr/learnya:$BUILD_NUMBER
+                if docker container inspect learnya-backend >/dev/null 2>&1; then
+                    docker rm -f learnya-backend
+                fi
                 docker run --name learnya-backend -d dendrr/learnya:$BUILD_NUMBER
                 '''
                 }
