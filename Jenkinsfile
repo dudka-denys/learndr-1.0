@@ -50,10 +50,10 @@ pipeline {
             steps {
                 sh '''
                 docker pull dendrr/learnya:$BUILD_NUMBER
-                docker run --name learnya-backend -d
+                docker run --name learnya-backend -d dendrr/learnya:$BUILD_NUMBER
                 '''
             }
-        }
+        }}
 
     post {
         always {
