@@ -54,8 +54,8 @@ pipeline {
                     passwordVariable: 'DOCKERHUB_TOKEN'
                 )])
                 {
+                // set +x
                     sh '''
-                set +x
 
                 export DOCKER_CONFIG="$(mktemp -d)"
                 trap 'rm -rf "$DOCKER_CONFIG"' EXIT
