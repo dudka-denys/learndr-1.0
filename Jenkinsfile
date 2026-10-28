@@ -10,10 +10,10 @@ pipeline {
                     chmod +x mvnw
                     ./mvnw --batch-mode clean verify
                     '''
-                    // \
-                    //   org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                    //   -Dsonar.host.url=http://localhost:9000 \
-                    //   -Dsonar.projectKey=denys-java-backend
+                // \
+                //   org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                //   -Dsonar.host.url=http://localhost:9000 \
+                //   -Dsonar.projectKey=denys-java-backend
                 }
             }
         }
@@ -49,6 +49,16 @@ pipeline {
         stage('Pull from Docker hub and run') {
             steps {
                 sh '''
+                set +x
+
+                export DOCKER_CONFIG="$(mktemp -d)"
+                trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+
+                printf '%s' "$DOCKERHUB_TOKEN" |
+                    docker login \
+                        --username "$DOCKERHUB_USER" \
+                        --password-stdin
+
                 docker pull dendrr/learnya:$BUILD_NUMBER
                 docker run --name learnya-backend -d dendrr/learnya:$BUILD_NUMBER
                 '''
