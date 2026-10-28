@@ -9,11 +9,11 @@ pipeline {
                     set -e
                     chmod +x mvnw
                     ./mvnw --batch-mode clean verify
+                    '''
                     // \
                     //   org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                     //   -Dsonar.host.url=http://localhost:9000 \
                     //   -Dsonar.projectKey=denys-java-backend
-                    '''
                 }
             }
         }
