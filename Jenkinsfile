@@ -69,9 +69,10 @@ pipeline {
                 if docker container inspect learnya-backend >/dev/null 2>&1; then
                     docker rm -f learnya-backend
                 fi
-                docker run --name learnya-backend -d dendrr/learnya:$BUILD_NUMBER
-                docker ps -a --filter "name=learnya-backend"
-docker logs --tail 100 learnya-backend
+                docker run --name learnya-backend \
+                -d \
+                -p 8081:8081 \
+                dendrr/learnya:$BUILD_NUMBER
                 '''
                 }
             }
