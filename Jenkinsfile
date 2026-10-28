@@ -48,7 +48,7 @@ pipeline {
         }
         stage('Pull from Docker hub and run') {
             steps {
-                withCredentials([UsernamePassword(
+                withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-dendrr',
             usernameVariable: 'DOCKERHUB_USER',
             passwordVariable: 'DOCKERHUB_TOKEN'
