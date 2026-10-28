@@ -54,9 +54,9 @@ pipeline {
                     passwordVariable: 'DOCKERHUB_TOKEN'
                 )])
                 {
-                // set +x
+                    // set +x
                     sh '''
-
+set -x
                 export DOCKER_CONFIG="$(mktemp -d)"
                 trap 'rm -rf "$DOCKER_CONFIG"' EXIT
 
@@ -69,11 +69,12 @@ pipeline {
                 if docker container inspect learnya-backend >/dev/null 2>&1; then
                     docker rm -f learnya-backend
                 fi
-                docker run --name learnya-backend \
-                -d \
-                -p 8081:8081 \
-                dendrr/learnya:$BUILD_NUMBER
+                docker compose up
                 '''
+                // docker run --name learnya-backend \
+                // -d \
+                // -p 8081:8081 \
+                // dendrr/learnya:$BUILD_NUMBER
                 }
             }
         }}
