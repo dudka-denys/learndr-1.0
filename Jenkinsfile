@@ -48,7 +48,13 @@ pipeline {
         }
         stage('Pull from Docker hub and run') {
             steps {
-                sh '''
+                withCredentials([UsernamePassword(
+                    credentialsId: 'dockerhub-dendrr',
+            usernameVariable: 'DOCKERHUB_USER',
+            passwordVariable: 'DOCKERHUB_TOKEN'
+                )])
+                {
+                    sh '''
                 set +x
 
                 export DOCKER_CONFIG="$(mktemp -d)"
@@ -62,6 +68,7 @@ pipeline {
                 docker pull dendrr/learnya:$BUILD_NUMBER
                 docker run --name learnya-backend -d dendrr/learnya:$BUILD_NUMBER
                 '''
+                }
             }
         }}
 
