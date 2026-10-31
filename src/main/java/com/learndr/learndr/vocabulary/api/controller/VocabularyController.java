@@ -42,6 +42,7 @@ public class VocabularyController {
     this.updateWordUseCase = UpdateWordUseCase;
   }
 
+  // http://localhost:8081/api/words?page=0&size=20&sort=createdAt,desc&searchSubStr=english&isLearned=false
   @GetMapping("/api/words")
   public ResponseEntity<WordsPageDtoResponse> getWords(
       @RequestParam int page,

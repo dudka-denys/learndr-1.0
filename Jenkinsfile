@@ -54,9 +54,8 @@ pipeline {
                     passwordVariable: 'DOCKERHUB_TOKEN'
                 )])
                 {
-                    // set +x
                     sh '''
-set -x
+                set +x
                 export DOCKER_CONFIG="$(mktemp -d)"
                 trap 'rm -rf "$DOCKER_CONFIG"' EXIT
 
@@ -69,7 +68,13 @@ set -x
                 if docker container inspect learnya-backend >/dev/null 2>&1; then
                     docker rm -f learnya-backend
                 fi
-                docker compose up
+                docke run -d \
+                --name learnya-backend \
+                -- network learnya-net \
+                -e SPRING_DATASOURCE_URL=jdbc:postgresql://pg-learndr:5432/learndrdb \
+                -e SPRING_DATASOURCE_USERNAME=postgres \
+                -e SPRING_DATASOURCE_PASSWORD=postgres \
+                "dendrr/learnya:$BUILD_NUMBER"
                 '''
                 // docker run --name learnya-backend \
                 // -d \
