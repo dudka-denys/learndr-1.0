@@ -70,7 +70,8 @@ pipeline {
                 fi
                 docker run -d \
                 --name learnya-backend \
-                -- network learnya-net \
+                --network learnya-net \
+                -p 8081:8081 \
                 -e SPRING_DATASOURCE_URL=jdbc:postgresql://pg-learndr:5432/learndrdb \
                 -e SPRING_DATASOURCE_USERNAME=postgres \
                 -e SPRING_DATASOURCE_PASSWORD=postgres \
