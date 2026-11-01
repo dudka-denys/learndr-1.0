@@ -68,6 +68,7 @@ pipeline {
                 if docker container inspect learnya-backend >/dev/null 2>&1; then
                     docker rm -f learnya-backend
                 fi
+                set -x
                 docker run -d \
                 --name learnya-backend \
                 --network learnya-net \
