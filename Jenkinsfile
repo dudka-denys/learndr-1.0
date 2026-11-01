@@ -69,7 +69,7 @@ pipeline {
                     docker rm -f learnya-backend
                 fi
                 set -x
-                docker run -d \
+                docker run \
                 --name learnya-backend \
                 --network learnya-net \
                 -p 8081:8081 \
