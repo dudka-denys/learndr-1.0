@@ -68,7 +68,7 @@ pipeline {
                 if docker container inspect learnya-backend >/dev/null 2>&1; then
                     docker rm -f learnya-backend
                 fi
-                docke run -d \
+                docker run -d \
                 --name learnya-backend \
                 -- network learnya-net \
                 -e SPRING_DATASOURCE_URL=jdbc:postgresql://pg-learndr:5432/learndrdb \
