@@ -43,7 +43,7 @@ pipeline {
 
                 docker push "dendrr/learnya:$BUILD_NUMBER"
             '''
-                            }
+                }
             }
         }
         stage('Pull from Docker hub and run') {
