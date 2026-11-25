@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Positive;
 
 import com.learndr.learndr.vocabulary.application.dto.command.*;
@@ -45,7 +47,7 @@ public class VocabularyController {
   // http://localhost:8081/api/words?page=0&size=20&sort=createdAt,desc&searchSubStr=english&isLearned=false
   @GetMapping("/api/words")
   public ResponseEntity<WordsPageDtoResponse> getWords(
-      @RequestParam int page,
+      @Min(0) @Max(200) @RequestParam int page,
       @RequestParam int size,
       @RequestParam String sort,
       @RequestParam(required = false) String searchSubStr,
