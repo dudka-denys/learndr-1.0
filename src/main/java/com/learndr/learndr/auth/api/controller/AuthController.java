@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.learndr.learndr.auth.api.dto.request.AddUserDto;
+import com.learndr.learndr.auth.api.dto.request.LoginUserDto;
 import com.learndr.learndr.auth.application.port.AddUserUseCase;
 import com.learndr.learndr.auth.api.mapper.*;
 
@@ -24,4 +25,10 @@ public class AuthController {
     addUserUseCase.execute(AddUserRequestMapper.toAddUserCommand(addUserRequest));
     return ResponseEntity.status(201).build();
   }
+
+  // @PostMapping("api/auth/loginUser")
+  // public ResponseEntity<Integer> loginUser(@Valid @RequestBody LoginUserDto
+  // req) {
+
+  // }
 }

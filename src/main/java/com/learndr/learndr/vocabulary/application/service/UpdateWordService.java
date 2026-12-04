@@ -30,6 +30,7 @@ public class UpdateWordService implements UpdateWordUseCase {
     if (cmd.isLearned() != null) {
       repositoryWord.changeIsLearned(cmd.isLearned().booleanValue());
     }
+
     Word saved = wordRepository.save(repositoryWord);
     return new WordOutput(saved.getId(),
         saved.getWord(),
