@@ -1,47 +1,53 @@
+-- Active: 1769960480300@@127.0.0.1@55432@learndrdb
 -- ===================== UPDATE WORDS  =====================
 -- WITH updated_words AS (
 --     UPDATE schema_vocabulary.words
---     SET is_learned = TRUE,
---         learn_progress_percentage = 100
---     WHERE id_word IN (
---         SELECT id_word
+--     SET "isLearned" = TRUE,
+--         "learnProgressPercentage" = 100
+--     WHERE "idWord" IN (
+--         SELECT "idWord"
 --         FROM schema_vocabulary.words
---         ORDER BY id_word
+--         ORDER BY "idWord"
 --         LIMIT 3
 --     )
---     RETURNING id_word
+--     RETURNING "idWord"
 -- )
 -- ===================== UPDATE WORDS  =====================
--- id_user            integer GENERATED ALWAYS AS ID
--- user_name       text NOT NULL,
+-- "idUser"           integer GENERATED ALWAYS AS ID
+-- "userName"         text NOT NULL,
 -- email              citext NOT NULL,
--- preferred_locale   char(2) NOT NULL,
--- fk_role_id            integer NOT NULL,
--- password_hash      text NOT NULL,
--- EmailVerifiedAt    timestamptz,
--- last_login_at      timestamptz,
+-- "preferredLocale"  char(2) NOT NULL,
+-- "fkRoleId"         integer NOT NULL,
+-- "passwordHash"     text NOT NULL,
+-- "emailVerifiedAt"  timestamptz,
+-- "lastLoginAt"      timestamptz,
 -- ===================== INSERT WORDS  =====================
 INSERT INTO public.roles (
+  "idRole",
   code,
   name
-) VALUES (
-  1, 'admin'
+) OVERRIDING SYSTEM VALUE 
+VALUES (
+  1,  1, 'admin'
 );
+
 INSERT INTO public.users (
-  user_name,
+  "idUser",
+  "userName",
   email,
-  preferred_locale,
-  fk_role_id,
-  password_hash
-) VALUES (
-  'dendrr', 'dudka.denis228@yahoo.com', 'ru', 1, 'asd'
+  "preferredLocale",
+  "fkRoleId",
+  "passwordHash"
+) OVERRIDING SYSTEM VALUE 
+VALUES (
+  1, 'dendrr', 'dudka.denis28@yahoo.com', 'ru', 1, 'asd'
 );
 INSERT INTO public.words (
   word,
   meaning,
   context,
-  created_at,
-  fk_user_id
+  "createdAt",
+  "fkUserId"
 ) VALUES
 ('abandon', 'to leave something behind', 'He decided to abandon the old project.', NOW() - (random() * interval '365 days'), 1),
 ('accurate', 'correct and precise', 'The report was accurate enough for production.', NOW() - (random() * interval '365 days'), 1),
@@ -116,18 +122,18 @@ INSERT INTO public.words (
 ('visible', 'able to be seen', 'The issue became visible in logs.', NOW() - (random() * interval '365 days'), 1);
 -- ===================== INSERT WORDS  =====================
 -- ===================== SELECT WORDS  =====================
-SELECT id_word,
+SELECT "idWord",
        word,
        meaning,
        context,
-       next_review_at,
-      --  repetition_count,
-      --  learn_progress_percentage,
-      --  is_learned,
-       created_at,
-       review_lapse_count
+       "nextReviewAt",
+      --  "repetitionCount",
+      --  "learnProgressPercentage",
+      --  "isLearned",
+       "createdAt",
+       "reviewLapseCount"
 FROM public.words
-ORDER BY id_word
+ORDER BY "idWord"
 LIMIT 1000;
 -- ===================== SELECT WORDS  =====================
 

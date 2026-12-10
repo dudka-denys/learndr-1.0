@@ -9,28 +9,28 @@ import jakarta.persistence.*;
 public class UserJpaEntity {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id_user", nullable = false)
+  @Column(name = "\"idUser\"", nullable = false)
   private Long idUser;
 
-  @Column(name = "user_name", nullable = false)
+  @Column(name = "\"userName\"", nullable = false)
   private String userName;
 
   @Column(name = "email", nullable = false)
   private String email;
 
-  @Column(name = "preferred_locale", nullable = false)
+  @Column(name = "\"preferredLocale\"", nullable = false)
   private String preferredLocale;
 
-  @Column(name = "fk_role_id", nullable = false)
+  @Column(name = "\"fkRoleId\"", nullable = false)
   private int fkRoleId = 1;
 
-  @Column(name = "password_hash", nullable = false)
+  @Column(name = "\"passwordHash\"", nullable = false)
   private String passwordHash;
 
-  @Column(name = "email_verified_at")
+  @Column(name = "\"emailVerifiedAt\"")
   private Instant emailVerifiedAt;
 
-  @Column(name = "last_login_at")
+  @Column(name = "\"lastLoginAt\"")
   private Instant lastLoginAt;
 
   protected UserJpaEntity() {

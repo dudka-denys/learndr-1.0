@@ -13,7 +13,7 @@ import org.hibernate.annotations.DynamicInsert;
 public class WordJpaEntity {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id_word")
+  @Column(name = "\"idWord\"")
   private Long idWord;
 
   @Column(name = "word", nullable = false)
@@ -25,25 +25,25 @@ public class WordJpaEntity {
   @Column(name = "context")
   private String context;
 
-  @Column(name = "next_review_at")
+  @Column(name = "\"nextReviewAt\"")
   private Instant nextReviewAt;
 
-  @Column(name = "repetition_count")
+  @Column(name = "\"repetitionCount\"")
   private Integer repetitionCount;
 
-  @Column(name = "learn_progress_percentage", nullable = false)
+  @Column(name = "\"learnProgressPercentage\"", nullable = false)
   private Integer learnProgressPercentage = 0;
 
-  @Column(name = "is_learned", nullable = false)
+  @Column(name = "\"isLearned\"", nullable = false)
   private boolean isLearned = false;
 
-  @Column(name = "created_at", updatable = false, insertable = false)
+  @Column(name = "\"createdAt\"", updatable = false, insertable = false)
   private Instant createdAt;
 
-  @Column(name = "review_lapse_count", nullable = false)
+  @Column(name = "\"reviewLapseCount\"", nullable = false)
   private Integer reviewLapseCount;
 
-  @Column(name = "fk_user_id", nullable = false)
+  @Column(name = "\"fkUserId\"", nullable = false)
   // TODO: remove stub (= 1)
   private Long fkUserId = 1L;
 

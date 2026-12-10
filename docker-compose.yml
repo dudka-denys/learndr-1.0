@@ -4,10 +4,11 @@ services:
   db:
     container_name: pg-learndr
     image: postgres:16
-    restart: unless-stopped
 
-    env_file:
-      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     ports:
       - "55432:5432"
@@ -20,6 +21,17 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+  db-test:
+    container_name: pg-learndr-test
+    image: postgres:16
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB_TEST}
+      POSTGRES_USER: ${POSTGRES_USER_TEST}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD_TEST}
+
+    ports:
+      - "55433:5432"
   backend:
     build: .
     ports:
@@ -31,6 +43,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
 
 volumes:
   learndr_pgdata:

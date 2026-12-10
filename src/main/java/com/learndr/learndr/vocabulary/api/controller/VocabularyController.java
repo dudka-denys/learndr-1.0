@@ -48,8 +48,8 @@ public class VocabularyController {
   @GetMapping("/api/words")
   public ResponseEntity<WordsPageDtoResponse> getWords(
       @Min(0) @Max(200) @RequestParam int page,
-      @RequestParam int size,
-      @RequestParam String sort,
+      @Min(0) @Max(200) @RequestParam int size,
+      @RequestParam(required = false) String sort,
       @RequestParam(required = false) String searchSubStr,
       @RequestParam(required = false) Boolean isLearned) {
     GetWordsPageQuery query = new GetWordsPageQuery(page, size, sort, searchSubStr, isLearned);
